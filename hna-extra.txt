@@ -1,0 +1,27 @@
+! Title: hna.de extra rules
+! Description: Use together with https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
+! Last modified: 24.12.2026
+!
+! Ad-Shield: re-injects blocked ads through its own servers. Block all loader hosts
+! together: if only some are blocked, the script falls back to the others.
+||html-load.com^
+||content-loader.com^
+||sheepheath.me^
+! Do NOT add error-report.com: if Ad-Shield ever shows its "allow ads" notice, blocking
+! that host turns the notice into a browser dialog with a reload loop.
+!
+! Ippen Digital tracker script (Snowplow, reports to www.hna.de/bi/doop/) and Braze loader
+||idcdn.de^
+! Utiq telecom tracking
+||utiqcontent.com^
+! CleverPush: "Alle Breaking News" push overlay
+||cleverpush.com^
+||mycleverpush.com^
+! Video ads, ad creatives and ad measurement seen on hna.de articles
+||viralize.tv^
+||adtron.io^
+||adtron.network^
+||fwmrm.net^
+||articlegenius.ai^
+||adsdkprod.azureedge.net^
+||c.platform-media.net^
