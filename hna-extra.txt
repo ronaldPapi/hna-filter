@@ -1,14 +1,16 @@
 ! Title: hna.de + bild.de extra rules
-! Description: Use together with filter.txt from this repository. With the original AdGuard list,
-! bild.de redirects to its adblock wall, because that list blocks splendidraven.org.
+! Description: Use together with filter.txt from this repository or with
+! https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
 ! Last modified: 25.12.2026
 !
-! Ad-Shield: re-injects blocked ads through its own servers. Block all loader hosts
-! together: if only some are blocked, the script falls back to the others.
-! bild.de uses the same loader and redirects to its adblock wall if ALL its hosts fail. It has one
-! extra fallback that hna.de lacks: d82w3kwqtb025.cloudfront.net -> splendidraven.org.
-! Do NOT block those two.
-||html-load.com^
+! Ad-Shield: re-injects blocked ads through its own servers.
+! Do NOT block html-load.com itself: bild.de loads html-load.com/sdk.js and redirects to
+! /adblockwall.html if it cannot be reached. hna.de is sent on from there to stg.html-load.com,
+! so blocking the subdomains and the other loader hosts keeps Ad-Shield off hna.de.
+! The FRITZ!Box ignores @@ exceptions and also blocks aliases (CNAME) of blocked hosts.
+||stg.html-load.com^
+||fb.html-load.com^
+||sdi.html-load.com^
 ||content-loader.com^
 ||sheepheath.me^
 ! Do NOT add error-report.com: if Ad-Shield ever shows its "allow ads" notice, blocking
@@ -30,6 +32,7 @@
 ||adsdkprod.azureedge.net^
 ||c.platform-media.net^
 !
-! bild.de: Axel Springer tracking endpoint and ad curation script
+! bild.de: Axel Springer ad server, tracking endpoint and ad curation script
+||pba.adsrv.as^
 ||affinity-track.prod.tech.as-nmt.de^
 ||curation.deepthought.cloud^

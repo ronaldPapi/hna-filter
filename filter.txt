@@ -1,7 +1,7 @@
 !
-! Title: AdGuard DNS filter (modified for bild.de)
+! Title: AdGuard DNS filter (copy)
 ! Modified copy of https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
-! Changes: splendidraven.org is no longer blocked (see "bild.de:" below), exception for content.viralize.tv removed. Not updated automatically.
+! Change: exception for content.viralize.tv removed. Not updated automatically.
 ! Description: Filter composed of several other filters (AdGuard Base filter, Tracking Protection filter, Mobile ads filter, EasyList, EasyPrivacy, etc) and simplified specifically to be better compatible with DNS-level ad blocking.
 ! Homepage: https://github.com/AdguardTeam/AdguardSDNSFilter
 ! License: https://github.com/AdguardTeam/AdguardSDNSFilter/blob/master/LICENSE
@@ -190417,10 +190417,7 @@ dlsdk.appsflyer.com^
 ||spikeearrings.com^
 ||splendidaspen.com^
 ||splendidlinen.com^
-! bild.de: splendidraven.org must stay reachable. It is the last working fallback of the Ad-Shield
-! loader (via d82w3kwqtb025.cloudfront.net, also keep that reachable). If every loader host fails,
-! bild.de redirects to /adblockwall.html. hna.de does not use this host.
-! Removed rule: splendidraven.org
+||splendidraven.org^
 ||splendidstone.com^
 ||splendidwave.com^
 ||spruceplant.biz^
