@@ -36,3 +36,6 @@
 ||pba.adsrv.as^
 ||affinity-track.prod.tech.as-nmt.de^
 ||curation.deepthought.cloud^
+! Ad auctions on bild.de. AdGuard has ||prebid-*.rubiconproject.com^, but the FRITZ!Box does
+! not seem to apply rules with a wildcard.
+||prebid-server.rubiconproject.com^
