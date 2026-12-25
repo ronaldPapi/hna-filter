@@ -1,9 +1,13 @@
-! Title: hna.de extra rules
-! Description: Use together with https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
-! Last modified: 24.12.2026
+! Title: hna.de + bild.de extra rules
+! Description: Use together with filter.txt from this repository. With the original AdGuard list,
+! bild.de redirects to its adblock wall, because that list blocks splendidraven.org.
+! Last modified: 25.12.2026
 !
 ! Ad-Shield: re-injects blocked ads through its own servers. Block all loader hosts
 ! together: if only some are blocked, the script falls back to the others.
+! bild.de uses the same loader and redirects to its adblock wall if ALL its hosts fail. It has one
+! extra fallback that hna.de lacks: d82w3kwqtb025.cloudfront.net -> splendidraven.org.
+! Do NOT block those two.
 ||html-load.com^
 ||content-loader.com^
 ||sheepheath.me^
@@ -25,3 +29,7 @@
 ||articlegenius.ai^
 ||adsdkprod.azureedge.net^
 ||c.platform-media.net^
+!
+! bild.de: Axel Springer tracking endpoint and ad curation script
+||affinity-track.prod.tech.as-nmt.de^
+||curation.deepthought.cloud^

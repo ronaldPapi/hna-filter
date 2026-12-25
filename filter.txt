@@ -1,7 +1,7 @@
 !
 ! Title: AdGuard DNS filter (modified for bild.de)
 ! Modified copy of https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
-! Change: acdn.adnxs.com is no longer blocked, see "bild.de:" below. Not updated automatically.
+! Changes: splendidraven.org is no longer blocked (see "bild.de:" below), exception for content.viralize.tv removed. Not updated automatically.
 ! Description: Filter composed of several other filters (AdGuard Base filter, Tracking Protection filter, Mobile ads filter, EasyList, EasyPrivacy, etc) and simplified specifically to be better compatible with DNS-level ad blocking.
 ! Homepage: https://github.com/AdguardTeam/AdguardSDNSFilter
 ! License: https://github.com/AdguardTeam/AdguardSDNSFilter/blob/master/LICENSE
@@ -142596,43 +142596,7 @@ dlsdk.appsflyer.com^
 ||adnigma.com^
 ||adnimo.com^
 ||adnotebook.com^
-! bild.de: ||adnxs.com^ replaced so that acdn.adnxs.com resolves (suspected adblock wall check)
-||adscale-emea.adnxs.com^
-||ams1-ib.adnxs.com^
-||ams1-mobile.adnxs.com^
-||anycast.adnxs.com^
-||b.adnxs.com^
-||cdn.adnxs.com^
-||cdn.oas-c17.adnxs.com^
-||crcdn01.adnxs.com^
-||crcdn09.adnxs.com^
-||dcdn.adnxs.com^
-||fra1-ib.adnxs.com^
-||g.adnxs.com^
-||gam.adnxs.com^
-||ib.adnxs.com^
-||iqzn-useast.adnxs.com^
-||lax1-ib.adnxs.com^
-||m.adnxs.com^
-||mediation.adnxs.com^
-||mob.adnxs.com^
-||msft-ssp-emea.adnxs.com^
-||msft-ssp.adnxs.com^
-||nym1-ib.adnxs.com^
-||oas-c18.adnxs.com^
-||p.adnxs.com^
-||photobucket.adnxs.com^
-||prebid.adnxs.com^
-||rb.adnxs.com^
-||secure-ams.adnxs.com^
-||secure.adnxs.com^
-||sharethrough.adnxs.com^
-||sin1-ib.adnxs.com^
-||sin3-ib.adnxs.com^
-||thunder.adnxs.com^
-||vcdn.adnxs.com^
-||www.adnxs.com^
-||ym.adnxs.com^
+||adnxs.com^
 ||adnxs.net^
 ||adocean.pl^
 ||adodishonourcrutch.com^
@@ -190453,7 +190417,10 @@ dlsdk.appsflyer.com^
 ||spikeearrings.com^
 ||splendidaspen.com^
 ||splendidlinen.com^
-||splendidraven.org^
+! bild.de: splendidraven.org must stay reachable. It is the last working fallback of the Ad-Shield
+! loader (via d82w3kwqtb025.cloudfront.net, also keep that reachable). If every loader host fails,
+! bild.de redirects to /adblockwall.html. hna.de does not use this host.
+! Removed rule: splendidraven.org
 ||splendidstone.com^
 ||splendidwave.com^
 ||spruceplant.biz^
@@ -210721,8 +210688,7 @@ analytics-*.aasaam.com
 ! https://github.com/AdguardTeam/AdGuardSDNSFilter/issues/2001
 @@||link.meet5.net^|
 ! https://github.com/AdguardTeam/AdguardFilters/issues/216594
-! Blocked by CNAME ads.viralize.tv
-@@||content.viralize.tv^|
+! hna.de: exception for content.viralize.tv removed, it loads video ads there
 ! https://github.com/AdguardTeam/AdGuardSDNSFilter/pull/1984
 @@||www.datadoghq-browser-agent.com^|
 ! https://github.com/AdguardTeam/AdGuardSDNSFilter/issues/1985
